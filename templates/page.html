@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<link rel="alternate" type="application/rss+xml" title="{{site_title}}" href="feed.xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="index.html"><img class="banner" src="images/banner.jpg" alt="" width="2000" height="550"></a>
+  <p class="site-title"><a href="index.html">{{site_title}}</a></p>
+</header>
+<div class="layout">
+  <main>
+{{content}}
+  </main>
+  <aside class="sidebar">
+    <h2>Latest posts</h2>
+    <ul class="latest">
+{{latest}}
+    </ul>
+  </aside>
+</div>
+<footer class="site-footer">
+  <p>&copy; {{author}} &middot; <a href="index.html">All posts</a> &middot; <a href="feed.xml">RSS feed</a></p>
+</footer>
+</body>
+</html>
