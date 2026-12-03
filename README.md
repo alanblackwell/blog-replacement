@@ -11,7 +11,7 @@ need only Python 3.7 or later, plus `pandoc` for Markdown posts.
 | `content/posts/` | One file per post, either `<slug>.html` (the 18 imported posts) or `<slug>.md` (Markdown) |
 | `content/images/` | All images, including `banner.jpg` |
 | `templates/` | `page.html` (header, sidebar and footer), `post.html`, `teaser.html` and `style.css` |
-| `config.ini` | Blog title, public URL (used in the feed) and deploy target |
+| `config.ini` | Blog title, public URL (used in the feed) and deploy folder |
 | `site/` | **Generated output.** Don't edit it; it is wiped on every build |
 | `tools/` | `build.py`, `new_post.py`, `deploy.py`, plus the one-off `import_drupal.py` |
 | `scrape/raw/` | The pages downloaded from Drupal, kept as an archive of the original |
@@ -51,7 +51,9 @@ python3 tools/build.py             # final build (drafts left out)
 python3 tools/deploy.py --dry-run  # then without --dry-run to copy to the server
 ```
 
-`deploy.py` uses rsync and never deletes files on the server.
+`deploy.py` copies to `/Volumes/afb21/public_html/blog/`, the Finder mount of
+`smb://filer.cl.cam.ac.uk/userfiles/afb21`; mount it first (Go ▸ Connect to Server).
+It uses rsync, copies only files whose content changed, and never deletes anything there.
 
 ## Notes on the import
 

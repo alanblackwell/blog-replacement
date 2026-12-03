@@ -4,8 +4,8 @@
     python3 tools/deploy.py --dry-run   # show what would be copied
     python3 tools/deploy.py             # copy it
 
-Files are added and updated but never deleted on the server, so anything else
-in the target directory is left alone.
+Only files whose content changed are copied. Nothing is ever deleted on the
+server, so anything else in the target directory is left alone.
 """
 import argparse
 import configparser
@@ -26,6 +26,18 @@ site = os.path.join(ROOT, "site") + "/"
 if not os.path.exists(os.path.join(site, "index.html")):
     sys.exit("site/ is empty: run tools/build.py first")
 
-cmd = ["rsync", "-rtv", "--chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r"] + (["-n"] if args.dry_run else []) + [site, target]
+remote = ":" in target.split("/")[0]
+if remote:
+    opts = ["--chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r"]
+else:
+    # A mounted network share (e.g. /Volumes/afb21): the file server manages
+    # permissions, and its timestamps may be coarser than the Mac's.
+    target = os.path.expanduser(target)
+    if not os.path.isdir(os.path.dirname(target.rstrip("/"))):
+        sys.exit("%s is not available: mount smb://filer.cl.cam.ac.uk/userfiles/afb21 "
+                 "in the Finder (Go > Connect to Server) and try again" % target)
+    opts = ["--modify-window=2"]
+
+cmd = ["rsync", "-rtv", "--checksum"] + opts + (["-n"] if args.dry_run else []) + [site, target]
 print(" ".join(cmd))
 sys.exit(subprocess.call(cmd))
